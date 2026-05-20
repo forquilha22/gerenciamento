@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+    <meta charset="UTF-8">
+    <title>Funcionários</title>
+
+    <style>
+
+        body{
+            font-family: Arial;
+            background: #f2f2f2;
+            padding: 30px;
+        }
+
+        .container{
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            width: 500px;
+        }
+
+        button{
+            padding: 10px;
+            margin-top: 10px;
+            border: none;
+            cursor: pointer;
+        }
+
+        .delete{
+            background: red;
+            color: white;
+        }
+
+        .refresh{
+            background: blue;
+            color: white;
+        }
+
+        .item{
+            padding: 10px;
+            border-bottom: 1px solid #ddd;
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+    <h2>Funcionários</h2>
+
+    <button class="refresh" onclick="carregar()">Atualizar</button>
+    <button class="delete" onclick="limpar()">Limpar Todos</button>
+
+    <div id="lista"></div>
+
+    <button onclick="salvar()">Salvar</button>
+
+    <br><br>
+
+    <button onclick="window.location.href='/index.html'">
+        Voltar no cadastro de funcionarios
+    </button>
+
+</div>
+
+<script>
+
+    async function carregar(){
+
+        const res = await fetch("/funcionarios");
+        const data = await res.json();
+
+        let html = "";
+
+        data.forEach(f => {
+            html += `
+                <div class="item">
+                    <b>${f.nome}</b><br>
+                    ${f.cargo} - ${f.salario}
+                </div>
+            `;
+        });
+
+        document.getElementById("lista").innerHTML = html;
+    }
+
+    async function limpar(){
+
+        await fetch("/funcionarios", {
+            method: "DELETE"
+        });
+
+        carregar();
+    }
+
+    carregar();
+
+</script>
+
+
+</body>
+</html>

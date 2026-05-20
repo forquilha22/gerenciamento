@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+    <meta charset="UTF-8">
+    <title>Cadastro Funcionário</title>
+
+    <style>
+
+        body{
+            font-family: Arial;
+            padding: 30px;
+            background: #f2f2f2;
+        }
+
+        .box{
+            background: white;
+            padding: 20px;
+            width: 300px;
+            border-radius: 10px;
+        }
+
+        input{
+            width: 100%;
+            margin-top: 10px;
+            padding: 10px;
+        }
+
+        button{
+            margin-top: 15px;
+            width: 100%;
+            padding: 10px;
+            background: green;
+            color: white;
+            border: none;
+            cursor: pointer;
+        }
+
+    </style>
+
+</head>
+<body>
+
+<div class="box">
+
+    <h2>Cadastro Funcionário</h2>
+
+    <input type="text" id="nome" placeholder="Nome">
+
+    <input type="text" id="cargo" placeholder="Cargo">
+
+    <input type="number" id="salario" placeholder="Salário">
+
+    <button onclick="salvar()">Salvar</button>
+
+    <br><br>
+
+    <button onclick="window.location.href='/Deletar.html'">
+        Ver Funcionários Cadastrados
+    </button>
+
+</div>
+
+<script>
+
+    async function salvar(){
+
+        const funcionario = {
+
+            nome: document.getElementById("nome").value,
+
+            cargo: document.getElementById("cargo").value,
+
+            salario: document.getElementById("salario").value
+        };
+
+        const resposta = await fetch("/funcionarios", {
+
+            method: "POST",
+
+            headers:{
+                "Content-Type":"application/json"
+            },
+
+            body: JSON.stringify(funcionario)
+
+        });
+
+        if(resposta.ok){
+
+            alert("Funcionário salvo!");
+
+        }else{
+
+            alert("Erro ao salvar");
+
+        }
+
+    }
+
+</script>
+</script>
+
+</body>
+</html>
